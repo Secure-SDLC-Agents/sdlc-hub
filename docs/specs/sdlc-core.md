@@ -13,7 +13,7 @@ Link any application to SDLC Agents with one command, keep its lifecycle state, 
 
 | In scope (v0.1) | Out of scope (and who owns it) |
 |---|---|
-| `/sdlc:init` for a new or empty repository: detect the stack, interview the owner, write the profile, state, project settings and evidence skeleton | Linking an existing app with a baseline scan in every domain: `/sdlc:adopt` (`sdlc-core` v0.2) |
+| `/sdlc:init` in any repository, new or existing: detect the stack, interview the owner, write the profile, state, project settings and evidence skeleton. It links only; it runs no domain scans | Baseline scans in every domain, an adoption report and remediation PRs for an existing app: `/sdlc:adopt` (`sdlc-core` v0.2) |
 | `/sdlc:status`: one view of applicable controls, findings and exceptions | Requirements, architecture, threat model (`sdlc-architect`) |
 | `/sdlc:next`: the next step for the current phase | Code review, SAST/SCA triage and fixes (`sdlc-appsec`) |
 | `/sdlc:gate <phase>`: generic gate with a report and a recorded human approval | Writing tests (`sdlc-testing`) |
@@ -95,8 +95,8 @@ CORE-005 applies in every phase; the catalog records it under `implementation` (
 
 | Type | Name | Model / tools | Purpose |
 |---|---|---|---|
-| Subagent | `sdlc-conductor` | sonnet · Read, Glob, Grep, Bash (`sdlc-*` only) | Reads profile, state, catalog and installed plugins; proposes the next step and which agent or command does it. Recommends only; commands do the writing |
-| Subagent | `coverage-auditor` | sonnet · Read, Glob, Grep, Bash (`sdlc-*` only) | Read-only. Judges evidence for controls that tools cannot settle (`manual` checks, documents), and reports embedded instructions as findings |
+| Subagent | `sdlc-conductor` | sonnet · Read, Glob, Grep, Bash (`sdlc-*` helpers only¹) | Reads profile, state, catalog and installed plugins; proposes the next step and which agent or command does it. Recommends only; commands do the writing |
+| Subagent | `coverage-auditor` | sonnet · Read, Glob, Grep, Bash (`sdlc-*` helpers only¹) | Read-only. Judges evidence for controls that tools cannot settle (`manual` checks, documents), and reports embedded instructions as findings |
 | Skill | `control-catalog` | | How to read controls, `applies_when`, status values and gate policy |
 | Skill | `app-profiling` | | Interview questions, detection hints, how to choose the assurance level, what each answer switches on |
 | Skill | `docs-structure` | | The `docs/sdlc/` evidence layout and what each file must contain |
@@ -113,6 +113,8 @@ CORE-005 applies in every phase; the catalog records it under `implementation` (
 | bin | `sdlc-validate` | Python stdlib (+ `check-jsonschema` if installed) | Validates profile, state and exceptions against the vendored schemas |
 | bin | `sdlc-controls` | Python stdlib | Applicable controls for the profile and phase, from the catalog |
 | bin | `sdlc-gate` | Python stdlib | Deterministic gate verdict: findings × exceptions × controls × assurance policy, as JSON |
+
+¹ The prompt limits Bash to the plugin's `sdlc-*` helpers. If subagent `tools` accept a command pattern on the current Claude Code version, the pattern enforces it too; implementation verifies this.
 
 **Hook rules.** Safety hooks fail closed (`ask` on unreadable input) and finish in under one second. A hook never prints the secret it found: the reason names the file and the pattern type only. A blocked action is reported, never worked around (safety rule 9).
 
@@ -143,6 +145,8 @@ The owner must explicitly approve, in the current conversation:
 
 Hooks and `bin/` scripts also have `unittest` suites: every guarded command and pattern, every allowed look-alike (`.env.example`, documentation placeholders), malformed input (fail closed), and the gate verdict for each assurance level.
 
+**No secret-shaped strings in the repository.** Test and eval fixtures never contain a complete token or key, even a fake one, because GitHub push protection and the repository's own gitleaks job would block it. Tests assemble sample values from fragments at run time, and eval prompts tell the agent how to assemble them.
+
 ## 10. Interfaces with other agents
 
 - **Provides:** the profile, state, exceptions and catalog contracts; the gate that every domain agent's evidence flows into; the session context.
@@ -161,11 +165,12 @@ Hooks and `bin/` scripts also have `unittest` suites: every guarded command and 
 | Context cost of large catalogs | Scripts compute applicable controls; agents read only the subset |
 | Private repositories on GitHub Free cannot have branch rulesets | CORE-003 is `fail` with a clear reason; the owner may accept the risk or use GitHub Pro (decision D2 notes) |
 | Claude Code plugin features change | Pinned Claude Code version in CI; knowledge in Markdown and YAML |
+| Secret-scanner fixtures trip push protection or CI | Fixtures are assembled from fragments at run time (§9) |
 
-**Open questions (recommendations in bold)**
+**Decisions** (the owner accepted all five recommendations, in bold, on 2026-12-02; items marked "verify" are checked during implementation)
 
 1. **YAML in local scripts.** The standard library has no YAML parser, but `sdlc-validate`, `sdlc-controls` and `sdlc-gate` need the profile, state and exceptions. Options: (a) a strict parser for the YAML subset these files use, failing closed on anything else; (b) require `yq`; (c) let the agent do it. **(a)**, with unit tests; `check-jsonschema` stays the authoritative validator when installed.
-2. **Hook scope.** The plugin is installed per machine, so hooks run in every repository. **The three safety hooks run everywhere; `session-context` only where `.sdlc/profile.yaml` exists.** Confirm whether plugin `userConfig` can offer a "linked repositories only" switch.
+2. **Hook scope.** The plugin is installed per machine, so hooks run in every repository. **The three safety hooks run everywhere; `session-context` only where `.sdlc/profile.yaml` exists.** Verify whether plugin `userConfig` can offer a "linked repositories only" switch.
 3. **Pinning the hub in each app.** **Pin `extraKnownMarketplaces` to the hub commit SHA that `/sdlc:init` reads with `git ls-remote`, shown to the owner;** `/sdlc:upgrade` moves it later.
 4. **OpenSSF OSPS Baseline mapping.** The baseline is versioned by date and its control IDs have changed between releases. **Verify the current IDs during implementation and add them to CORE-003, CORE-004 and APPSEC-020.**
 5. **Secret-scan strictness.** **`deny` for high-confidence token formats, `ask` for generic assignments.**
