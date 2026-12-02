@@ -1,0 +1,14 @@
+# .sdlc/exceptions.yaml — accepted risks; sdlc-core enforces a 90-day maximum
+schema: sdlc-exceptions/v1
+exceptions:
+  - id: EXC-001
+    target:
+      finding: APPSEC-F-3fa2c9d01b7e
+    reason: Fix ships with the next release; the endpoint is behind a feature flag that is off in production.
+    compensating_controls:
+      - Feature flag notes-sharing is disabled in prod
+      - WAF rate limit on /api/notes
+    owner: Repository Owner
+    approved_by: Repository Owner
+    approved_on: "2026-12-14"
+    expires_on: "2027-01-13"
