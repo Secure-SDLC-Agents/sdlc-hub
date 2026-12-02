@@ -2,7 +2,7 @@
 
 Marketplace and home of **SDLC Agents**: Claude Code plugins that apply secure SDLC and AIDLC practices to any application. They cover architecture and threat modeling, application security, testing, QA, CI/CD and supply-chain security, Terraform and IaC security, cloud, network and OS hardening, release engineering, SRE, AI/LLM security, and privacy and compliance.
 
-> **Status: Phase 0 (foundation).** No agent is released yet. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
+> **Status: Phase 1 (core) in progress.** Phase 0 (foundation) is complete; no agent is released yet. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
 
 ## How it works
 
@@ -27,7 +27,7 @@ In an application repository, `/sdlc:init` writes the app profile and the projec
 
 | Repository | Plugin | Purpose | Status |
 |---|---|---|---|
-| `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | planned (Phase 1) |
+| `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | spec in review ([docs/specs/sdlc-core.md](docs/specs/sdlc-core.md)) |
 | `sdlc-architect` | `architect` | Requirements, architecture, ADRs, threat modeling | planned |
 | `sdlc-appsec` | `appsec` | Secure coding, SAST/SCA/secrets, DAST | planned |
 | `sdlc-testing` | `testing` | Test strategy and test cases | planned |

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **v0.2**, Phase 0 in progress. Decisions are tracked in [DECISIONS.md](DECISIONS.md); platform facts verified against Claude Code 2.1.334 are in [ADR-0001](adr/0001-claude-code-plugins-and-marketplace.md). |
+| Status | **v0.3**, Phase 0 complete (2026-12-02), Phase 1 in progress. Decisions are tracked in [DECISIONS.md](DECISIONS.md); platform facts verified against Claude Code 2.1.334 are in [ADR-0001](adr/0001-claude-code-plugins-and-marketplace.md). |
 | Date | 2026-12-02 |
 | Working name | SDLC Agents (`sdlc-*` repositories, decision D1) |
 | Workspace | `My-App/App-agents/`. Each repository below is a sibling folder there. |
@@ -604,7 +604,7 @@ A session means one working session together (about 2 to 3 hours). The estimates
 | **7 Operate** | `sdlc-sre` | **M3:** SLOs, alarms, runbooks and a DR test; full lifecycle demo | 3–4 |
 | **8 AI and compliance** | `sdlc-aisec`, `sdlc-grc` | **M4:** all agents at v1.0; full SDLC and AIDLC coverage | 6–8 |
 | **9 Adoption** | `/sdlc:adopt` on existing apps one by one, production-facing apps first | Adoption report and remediation PRs per app | 1–2 per app |
-| **10 Public and run** | Publish selected repositories; docs site; monthly maintenance and quarterly standards refresh | Public repositories meet the release checklist (§12) | ongoing |
+| **10 v1.0 and run** | Promote each repository to v1.0; docs site; monthly maintenance and quarterly standards refresh | Every repository meets the release checklist (§12) | ongoing |
 
 About 50 to 65 sessions to v1.0, which is roughly 4 to 5 months at 3 sessions a week. **Value starts at M1:** new apps can use core, architect, appsec, testing and secure CI from then on, while the remaining agents are still being built. If the next real app needs AI features early, `sdlc-aisec` can move up right after M1.
 
@@ -631,7 +631,7 @@ About 50 to 65 sessions to v1.0, which is roughly 4 to 5 months at 3 sessions a 
 - **CIS Benchmark documents** carry non-commercial license terms. Reference recommendation numbers and titles, link to the source, and don't copy benchmark text.
 - **NIST publications** are public domain and can be quoted with a citation. **MITRE ATT&CK and ATLAS** may be used with attribution under MITRE's terms of use.
 - **Public repository hygiene:** no private app names, AWS account IDs, hostnames, IPs or client information.
-- **Release checklist per repository** before it goes public: evals stable, docs complete, Scorecard reviewed, full-history secret scan clean, SECURITY.md with private vulnerability reporting enabled.
+- **Release checklist per repository** before its v1.0 release (repositories are public from the start, decision D3): evals stable, docs complete, Scorecard reviewed, full-history secret scan clean, SECURITY.md with private vulnerability reporting enabled.
 
 ---
 
@@ -668,7 +668,7 @@ About 50 to 65 sessions to v1.0, which is roughly 4 to 5 months at 3 sessions a 
 |---|---|---|
 | D1 | Brand name and repository prefix | A descriptive, neutral name that is easy to find publicly; `sdlc-*` repositories as the working default |
 | D2 | GitHub owner | A new free GitHub organization rather than the personal account (grouping, rulesets, org secrets, public brand) |
-| D3 | Visibility | Private first; each repository goes public at v1.0 after the release checklist |
+| D3 | Visibility | Public from the first commit (revised 2026-12-02; see DECISIONS.md) |
 | D4 | License | Apache-2.0 |
 | D5 | Golden path for v1 | TypeScript/Node + PostgreSQL + Docker + GitHub Actions + AWS (ECR → EC2/compose through SSM) + Terraform |
 | D6 | Pilot app | A new small reference app (recommended) vs. the next real idea vs. an existing app |
