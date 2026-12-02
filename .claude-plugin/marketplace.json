@@ -1,0 +1,8 @@
+{
+  "name": "sdlc-hub",
+  "owner": {
+    "name": "SDLC Agents maintainers"
+  },
+  "description": "Claude Code plugins that apply secure SDLC and AIDLC practices to an application, from idea to production.",
+  "plugins": []
+}

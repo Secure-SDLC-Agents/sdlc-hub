@@ -1,0 +1,27 @@
+# .sdlc/state.yaml — maintained by sdlc-core; approvals are recorded by /sdlc:gate
+schema: sdlc-state/v1
+current_phase: implementation
+phases:
+  inception:
+    status: approved
+    approved_by: Repository Owner
+    date: "2026-12-08"
+    evidence: [docs/sdlc/00-profile.md]
+  requirements:
+    status: approved
+    approved_by: Repository Owner
+    date: "2026-12-10"
+    evidence: [docs/sdlc/01-requirements.md]
+    gate_report: docs/sdlc/reports/sdlc/2026-12-10-gate-requirements.md
+  design:
+    status: approved
+    approved_by: Repository Owner
+    date: "2026-12-12"
+    evidence: [docs/sdlc/02-architecture.md, docs/sdlc/03-threat-model.md]
+    gate_report: docs/sdlc/reports/sdlc/2026-12-12-gate-design.md
+  implementation:
+    status: in-progress
+versions:
+  sdlc: 0.1.0
+  architect: 0.1.0
+  guardrails: v0.1.0

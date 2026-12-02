@@ -1,0 +1,22 @@
+{
+  "schema": "sdlc-findings/v1",
+  "generated_at": "2026-12-14T10:32:05Z",
+  "producer": { "name": "appsec", "version": "0.1.0" },
+  "findings": [
+    {
+      "id": "APPSEC-F-3fa2c9d01b7e",
+      "control": "APPSEC-012",
+      "severity": "high",
+      "confidence": "high",
+      "title": "Note fetched by id without an ownership check (IDOR)",
+      "location": { "path": "apps/api/src/routes/notes.ts", "line": 42, "end_line": 48 },
+      "evidence": "semgrep rule custom.idor-missing-owner-check: handler reads req.params.id without filtering on session.userId",
+      "impact": "Any signed-in user can read other users' notes",
+      "remediation": "Filter the query on userId from the session and add a negative authorization test",
+      "references": ["ASVS-5.0:V8", "OWASP-Top10-2025:A01", "CWE-639"],
+      "source": { "type": "tool", "name": "semgrep", "rule_id": "custom.idor-missing-owner-check", "version": "1.x" },
+      "status": "open",
+      "first_seen": "2026-12-14"
+    }
+  ]
+}

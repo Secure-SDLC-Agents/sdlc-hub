@@ -1,0 +1,26 @@
+# catalog/appsec.yaml in sdlc-core (illustrative subset)
+schema: sdlc-catalog/v1
+domain: APPSEC
+version: 0.1.0
+controls:
+  - id: APPSEC-012
+    title: Server-side authorization on every object access (no IDOR)
+    phase: implementation
+    level: baseline
+    applies_when: '"api" in app.type or "web" in app.type'
+    refs: ["ASVS-5.0:V8", "OWASP-Top10-2025:A01", CWE-639, "SSDF:PW.5"]
+    verified_by:
+      agent: appsec/appsec-reviewer
+      tools: ["semgrep:custom.idor-*"]
+      tests: [testing/authorization-negative-tests]
+    enforced_in: ["ci:sast"]
+    evidence: [docs/sdlc/reports/appsec/]
+  - id: APPSEC-020
+    title: No secrets in source code, images or CI logs
+    phase: implementation
+    level: baseline
+    refs: ["ASVS-5.0:V13", CWE-798, "SSDF:PS.1"]
+    verified_by:
+      tools: [gitleaks]
+    enforced_in: ["hook:secret-scan-on-write", "pre-commit:gitleaks", "ci:secrets"]
+    evidence: [docs/sdlc/reports/appsec/]

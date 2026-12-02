@@ -1,0 +1,36 @@
+# .sdlc/profile.yaml — written by /sdlc:init, reviewed and approved by the owner
+schema: sdlc-profile/v1
+app:
+  name: notes-app
+  description: Multi-user notes app with file attachments, email notifications and AI summaries
+  type: [web, api]
+repository:
+  visibility: private
+  default_branch: main
+stack:
+  language: typescript
+  frameworks: [nextjs, express]
+  databases: [postgresql]
+  package_manager: pnpm
+hosting:
+  cloud: aws
+  runtime: ec2-docker-compose
+  iac: terraform
+  environments: [dev, staging, prod]
+exposure: internet
+data:
+  classification: confidential
+  pii: true
+  payments: false
+  health: false
+ai:
+  uses_llm: true
+  provider: bedrock
+  agentic_actions: false
+  rag: false
+  trains_models: false
+compliance: [gdpr]
+assurance_level: standard
+communication:
+  artifacts_language: en
+  explain_language: roman-urdu
