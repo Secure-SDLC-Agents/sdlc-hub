@@ -2,7 +2,7 @@
 
 Marketplace and home of **SDLC Agents**: Claude Code plugins that apply secure SDLC and AIDLC practices to any application. They cover architecture and threat modeling, application security, testing, QA, CI/CD and supply-chain security, Terraform and IaC security, cloud, network and OS hardening, release engineering, SRE, AI/LLM security, and privacy and compliance.
 
-> **Status: Phase 1 (core) in progress.** Phase 0 (foundation) is complete; no agent is released yet. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
+> **Status:** Phase 0 (foundation) is complete, and the core plugin `sdlc` 0.1.0 is released and listed in this marketplace. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
 
 ## How it works
 
@@ -12,7 +12,7 @@ Marketplace and home of **SDLC Agents**: Claude Code plugins that apply secure S
 
 Details: [master plan](docs/MASTER-PLAN.md) · [ADR-0001](docs/adr/0001-claude-code-plugins-and-marketplace.md)
 
-## Using it (after the first release)
+## Using it
 
 Once per machine:
 
@@ -23,11 +23,11 @@ Once per machine:
 
 In an application repository, `/sdlc:init` writes the app profile and the project `.claude/settings.json`, then lists the `claude plugin install <plugin>@sdlc-hub --scope project` commands each developer runs once.
 
-## Planned plugins
+## Plugins
 
 | Repository | Plugin | Purpose | Status |
 |---|---|---|---|
-| `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | spec in review ([docs/specs/sdlc-core.md](docs/specs/sdlc-core.md)) |
+| `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | released: [`sdlc--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-core/releases/tag/sdlc--v0.1.0) ([spec](docs/specs/sdlc-core.md)) |
 | `sdlc-architect` | `architect` | Requirements, architecture, ADRs, threat modeling | planned |
 | `sdlc-appsec` | `appsec` | Secure coding, SAST/SCA/secrets, DAST | planned |
 | `sdlc-testing` | `testing` | Test strategy and test cases | planned |
@@ -59,7 +59,7 @@ In an application repository, `/sdlc:init` writes the app profile and the projec
 
 ```bash
 brew bundle --file=Brewfile
-claude plugin validate .
+claude plugin validate --strict .
 check-jsonschema --check-metaschema schemas/*.schema.json
 ```
 

@@ -35,13 +35,7 @@ jobs:
         # Exact version pinned in CLAUDE_CODE_VERSION; there is no lockfile for a global CLI install.
         run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" # zizmor: ignore[adhoc-packages]
       - name: Validate
-        # An empty catalog is only a warning; switch to --strict for good once sdlc-core is listed.
-        run: |
-          if [ "$(jq '.plugins | length' .claude-plugin/marketplace.json)" -gt 0 ]; then
-            claude plugin validate --strict .
-          else
-            claude plugin validate .
-          fi
+        run: claude plugin validate --strict .
 
   schemas:
     name: Validate schemas and examples
