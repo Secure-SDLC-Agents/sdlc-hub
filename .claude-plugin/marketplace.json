@@ -4,5 +4,16 @@
     "name": "SDLC Agents maintainers"
   },
   "description": "Claude Code plugins that apply secure SDLC and AIDLC practices to an application, from idea to production.",
-  "plugins": []
+  "plugins": [
+    {
+      "name": "sdlc",
+      "description": "Links an application to SDLC Agents, keeps its lifecycle state, runs phase gates against the control catalog, and guards risky agent actions with hooks.",
+      "source": {
+        "source": "github",
+        "repo": "Secure-SDLC-Agents/sdlc-core",
+        "ref": "sdlc--v0.1.0",
+        "sha": "18f8e9f243b65336e6fde4b95edb752c99be04c1"
+      }
+    }
+  ]
 }
