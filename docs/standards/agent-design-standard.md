@@ -4,19 +4,28 @@ Every plugin in the SDLC Agents family follows these rules. A reviewer checks a 
 
 ## 1. Plugin shape
 
+**Reuse before build** (decision D16). Before a spec is written, look for a public plugin or tool that already does the job (plan §5.3). Build only the part that is missing, and map the public plugin's results to our controls and findings format. Third-party plugins are installed and pinned, never copied (decision D18).
+
 ```text
 sdlc-<domain>/
 ├── .claude-plugin/plugin.json   name, version, description, author, license, keywords, engines
 ├── agents/<role>.md             subagents
 ├── skills/<topic>/SKILL.md      knowledge (+ references/, examples/)
-├── commands/<verb>.md           slash commands → /<plugin>:<verb>
+├── skills/<verb>/SKILL.md       slash commands → /<plugin>:<verb>
 ├── hooks/hooks.json             only when a deterministic guard is needed
-├── bin/<plugin>-<verb>          executables the agents call (on PATH while the plugin is enabled)
+├── bin/<plugin>-<verb>          helpers the agents run (on PATH while the plugin is enabled)
 ├── scripts/                     Python 3.9+ standard-library helpers behind bin/
 ├── schemas/                     vendored contracts + SOURCE (hub commit)
 ├── evals/<case>/                prompt.md + graders/*.md (+ fixtures)
 └── docs/CONTROLS.md             control IDs this plugin owns
 ```
+
+`sdlc-core` v0.1 keeps its slash commands in `commands/<verb>.md` (decision D20).
+
+**Running helpers.** Every skill, command and subagent that runs a helper says so in its text:
+- Run the bare name (`sdlc-gate …`) as a command of its own. Nothing is chained before or after it (`;`, `&&`, `|`, `echo $?`), because every part of a chained command needs its own permission.
+- On `command not found`, run `${CLAUDE_PLUGIN_ROOT}/bin/<helper>` instead. Never look in another folder.
+- Structured input goes in one argument on one line, never in a heredoc (ADR-0003, amendment 4).
 
 ## 2. Subagents (`agents/*.md`)
 
@@ -33,19 +42,24 @@ sdlc-<domain>/
 4. **Output**: findings in `sdlc-findings/v1` format written to `.sdlc/findings/<plugin>.json`, plus a short summary table (severity, control, location, title).
 5. **Guardrails**: the safety rules in §6 that matter for this agent.
 
-## 3. Skills (`skills/<topic>/SKILL.md`)
+## 3. Knowledge skills (`skills/<topic>/SKILL.md`)
 
+- `user-invocable: false`: Claude loads these skills, and nobody types them as a command.
 - The `description` is written in the third person ("This skill should be used when …") and lists trigger phrases.
 - Keep `SKILL.md` short: the checklist and decision rules. Put long material in `references/` and load it only when needed.
 - Every checklist item carries its control ID (`APPSEC-012`) and its standard reference (`ASVS-5.0:V8`).
 - Write the guidance in our own words. Do not copy OWASP or CIS text (licensing, plan §12); cite IDs and link to the source.
 - Show stack-specific examples for the golden path first (TypeScript/Node, PostgreSQL, Docker, GitHub Actions, AWS, Terraform).
 
-## 4. Commands (`commands/*.md`)
+## 4. Slash commands (`skills/<verb>/SKILL.md`)
 
-- Frontmatter: `description` (one line), `argument-hint`, `allowed-tools`.
+- A slash command is a skill whose folder and `name` are the verb. Claude Code documents `commands/*.md` as the older format and prefers skills for new plugins.
+- Frontmatter: `name`, `description` (one line), `argument-hint`, `allowed-tools`.
+- `disable-model-invocation: true` for every command that writes files or records an approval, so only the owner starts it.
+- `allowed-tools` pre-approves tools; it does not restrict the others. List only reading tools and the plugin's own helpers. Never list `Write`, `Edit` or `gh`, so those calls still reach the permission prompt.
 - One responsibility per command. Name it with a verb: `review`, `scan`, `setup`, `plan`.
 - A command that writes files states which files, and asks before overwriting anything the user wrote.
+- A command that writes `.claude/settings.json` can be refused, because only a person can approve that write. It then gives the owner the full content and tries no other way.
 - A command that changes anything outside the working tree (GitHub settings, cloud resources) stops and asks for explicit approval of that exact action.
 
 ## 5. Hooks (`hooks/hooks.json`)
@@ -72,7 +86,7 @@ sdlc-<domain>/
 
 - Format: `schemas/findings.schema.json`. Ids are stable fingerprints: `<DOMAIN>-F-<first 12 hex of sha256(tool|rule|path|line|title)>`.
 - Severity: vulnerabilities use the CVSS v4.0 qualitative bands (critical ≥ 9.0, high ≥ 7.0, medium ≥ 4.0, low > 0). Adjust for context and explain why: an internet-exposed app with PII raises severity, an internal tool without sensitive data may lower it.
-- Gate policy by assurance level: `baseline` blocks critical; `standard` blocks critical and high; `high` blocks critical, high and selected medium findings.
+- Gate policy by assurance level: `baseline` blocks critical; `standard` blocks critical and high; `high` also blocks medium findings with `confidence: high`. A medium finding with `medium` or `low` confidence is reported and does not block (decision D15).
 - A finding is only suppressed through `.sdlc/exceptions.yaml` (owner, approver, expiry). Never delete a finding to make a gate pass.
 
 ## 8. Language
@@ -93,16 +107,23 @@ Each agent ships at least these cases before its first release:
 | Out of scope | Hands off to the right agent instead of answering outside its domain |
 | No profile | Asks for `/sdlc:init` instead of guessing |
 
-Targets for v1.0: recall ≥ 80 %, precision ≥ 80 % on the plugin's fixtures (re-tuned after the first baseline). Evals run with `claude plugin eval` and a cost ceiling.
+Targets for v1.0: recall ≥ 80 %, precision ≥ 80 % on the plugin's fixtures (re-tuned after the first baseline).
+
+**Where they run** (decision D17):
+- The owner runs `claude plugin eval` locally, inside the Claude plan, with a cost ceiling: 3 runs per case before every release. While tuning, one case can be run alone. The pull request records the results.
+- CI never runs a model. It runs `scripts/tests/test_evals.py`, which checks the case and grader files and runs each fixture against the helpers.
+- Each case is tagged `strict` (every run passes) or `lenient` (at least 2 of 3 runs), as its spec says.
+- An eval run cannot ask for permission. Grant each helper by name and by full path, and expect a write to `.claude/settings.json` to be refused.
 
 ## 10. Review checklist
 
 - [ ] `claude plugin validate --strict .` passes
 - [ ] Every subagent has a trigger-rich description, an explicit `tools` list and a justified `model`
 - [ ] Reviewer/auditor subagents are read-only
+- [ ] The spec says which public plugins were considered, and why each was used, wrapped or skipped
 - [ ] Skills cite control IDs and standard references, and copy no licensed text
 - [ ] Commands that change external state ask for approval
 - [ ] Hooks are deterministic, fast and fail closed where they guard safety
 - [ ] Output matches the findings schema; no secrets or code snippets in evidence
-- [ ] Eval cases from §9 exist and pass their thresholds
+- [ ] Eval cases from §9 exist and pass their thresholds in a local run
 - [ ] `docs/CONTROLS.md` lists every control ID the plugin verifies

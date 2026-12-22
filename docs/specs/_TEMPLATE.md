@@ -12,6 +12,12 @@ One or two sentences: what this agent makes true for every linked app.
 |---|---|
 | | |
 
+**Public plugins considered** (plan §5.3)
+
+| Plugin | License | Use, wrap or skip, and why |
+|---|---|---|
+| | | |
+
 ## 3. SDLC phases and triggers
 - Phases where it runs:
 - Auto-delegation triggers (files, events):
@@ -38,7 +44,7 @@ One or two sentences: what this agent makes true for every linked app.
 |---|---|---|---|
 | Subagent | | | |
 | Skill | | | |
-| Command | | | |
+| Slash command (skill) | | | |
 | Hook | | | |
 | bin | | | |
 

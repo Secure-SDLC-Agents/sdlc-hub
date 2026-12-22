@@ -1,6 +1,6 @@
 # ADR-0001: Claude Code plugins and a marketplace for distribution and linking
 
-- Status: Accepted
+- Status: Accepted, platform facts updated 2026-12-22 (see [Updated platform facts](#updated-platform-facts-2026-12-22))
 - Date: 2026-12-02
 - Deciders: repository owner
 
@@ -61,6 +61,18 @@ A local marketplace with one plugin (`hello-sdlc`) was linked to a scratch appli
 | `PreToolUse` guard hook (`cat .env`) | Blocked the command with the guard's reason. In non-interactive runs an `ask` decision becomes a block |
 
 A pattern-matching guard hook is defense in depth, not a sandbox. Other commands (`grep`, `sed`, a script) can still read a file the guard protects. So `sdlc-core` also writes permission deny rules for secret files into the project settings and recommends Claude Code's sandbox. The real control stays the same: no secrets in the repository.
+
+## Updated platform facts (2026-12-22)
+
+Learned while building `sdlc-core` v0.1, from its eval runs (2026-12-07 and 2026-12-08) and from the plugin documentation read on 2026-12-22 (Claude Code 2.1.354). Where they differ from the sections above, these are right.
+
+- **`${CLAUDE_PLUGIN_ROOT}` works in plugin Markdown.** Claude Code replaces it with the plugin's path in the body of skills, commands and subagents. It is still not an environment variable in Bash-tool commands. So a component can name a helper's full path, `${CLAUDE_PLUGIN_ROOT}/bin/<helper>`, as a fallback.
+- **`bin/` is not on `PATH` in `claude plugin eval` runs.** The bare helper name answers `command not found` there, which is why that fallback exists.
+- **claude.ai and Cowork do not install a plugin that has a `bin/` folder.** Claude Code does. `claude plugin validate --strict` prints a note about it and passes.
+- **Permission rules look at every part of a chained command.** `sdlc-gate …; echo $?` needs a rule for `echo` too. A heredoc never matches a prefix rule such as `Bash(sdlc-findings *)`, so helpers take their input as one argument on one line.
+- **Only a person can approve a write to `.claude/settings.json`.** A run that cannot ask, such as an eval, is always refused, even when `Write` is granted. A command that writes this file must be able to hand its content to the owner instead.
+- **`commands/` is the older format.** The documentation prefers `skills/` for new plugins. Both give `/<plugin>:<name>`.
+- **A plugin can have an `icon`.** Claude Code ignores it; Anthropic's plugin directory shows it, and takes it only once, from the first submission.
 
 ## Alternatives considered
 
