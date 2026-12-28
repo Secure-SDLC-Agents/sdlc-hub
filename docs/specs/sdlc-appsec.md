@@ -82,10 +82,11 @@ The master plan's `/appsec:scan` and `/appsec:deps` are left out: the guardrails
 5. **Open findings are not published.** The committed record has only their number, and a requirement that is not met is counted, not named. In a public repository, the record would otherwise be a list of ways to attack the app.
 6. **Each finding shows its path.** The reviewer names the entry point, the missing check and the effect, with file and line. Without a path that an attacker can use, a finding has low confidence.
 7. **A fix starts with a test that fails.** The test shows that the weakness was real and that the fix works, and it stays as a regression test.
+8. **"Fixed" needs evidence.** Either the flagged code is gone, or the owner confirms the fix, or the request names the place of the fix, in a file that changed since its review, and a test. Changed code at the flagged line is not required, because a fix is often a new line or a guard in another file.
 
 ## 9. Approval points
 
-- The rating of each finding of medium severity or higher, before it is recorded.
+- The rating of each finding. It is recorded at once with a proposed severity, so nothing is lost when a session ends, and APPSEC-050 fails until the owner has rated it.
 - Each `false-positive`. An accepted risk also needs an exception with an owner and an end date.
 - The diff of each fix, before it is written.
 - The plugin never commits, pushes or changes GitHub.
