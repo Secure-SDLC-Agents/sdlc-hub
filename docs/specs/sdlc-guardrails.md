@@ -1,6 +1,6 @@
 # Spec: `sdlc-guardrails` (reusable workflows)
 
-- Status: **Approved** (2026-12-29, repository owner)
+- Status: **Approved** (2026-12-29, repository owner). Released as `v0.1.0` on 2026-12-29
 - Phase: 4 ([master plan §10](../MASTER-PLAN.md#10-roadmap))
 - Owner: repository owner
 
@@ -83,7 +83,7 @@ Creating the repository, its rules and its releases: each needs the owner's yes.
 ## 10. Interfaces
 
 - **`sdlc-plugin-template`** owns the SARIF converter. This repository has a copy, and CI compares it with the template's commit.
-- **`sdlc-core`** owns the gate. `github-checks.md` there must name the two jobs once v0.1.0 is released.
+- **`sdlc-core`** owns the gate. `github-checks.md` there names the two jobs.
 - **`cicd`** writes the caller workflow into apps; **`appsec`** triages the findings.
 
 ## 11. Risks and open questions

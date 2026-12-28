@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **v0.5**. Phase 0 (2026-12-02) and Phase 1 (2026-12-08, `sdlc` 0.1.0) are complete. The roadmap (§10) follows Option B, decision D16. Decisions are tracked in [DECISIONS.md](DECISIONS.md); verified platform facts are in [ADR-0001](adr/0001-claude-code-plugins-and-marketplace.md). |
+| Status | **v0.5**. Phase 0 (2026-12-02) and Phase 1 (2026-12-08, `sdlc` 0.1.0) are complete, and so are Phases 2 to 4 (`sdlc-guardrails` 0.1.0, 2026-12-29). The roadmap (§10) follows Option B, decision D16. Decisions are tracked in [DECISIONS.md](DECISIONS.md); verified platform facts are in [ADR-0001](adr/0001-claude-code-plugins-and-marketplace.md). |
 | Date | 2026-12-02, revised 2026-12-29 |
 | Working name | SDLC Agents (`sdlc-*` repositories, decision D1) |
 | Workspace | `My-App/App-agents/`. Each repository below is a sibling folder there. |
@@ -637,7 +637,7 @@ This roadmap replaced the first one on 2026-12-22 (Option B, decision D16). The 
 | **1 Core** | `sdlc-core` v0.1: init, next, status, gate, four hooks, five helpers, catalog v0.1 with 11 controls, evals | All seven eval cases pass; `sdlc--v0.1.0` is released and listed in the marketplace | | Done 2026-12-08 |
 | **2 Hub follow-up** | This plan on Option B; evals local only; ADR, spec and standard corrections | The hub documents match how we work and what v0.1 does | 1 | Done 2026-12-22 |
 | **3 Public plugin comparison** | One comparison document: coverage, license, hooks, usage, and keep, wrap or skip per domain (§5.3) | Every M1 domain has a decision | 1–2 | Done 2026-12-28: [comparison](public-plugins.md) |
-| **4 Guardrails** | `sdlc-guardrails` v0.1: reusable workflows with tiered scans, SARIF → findings | The workflows enforce the catalog's `ci:*` controls on a test repository | 4–6 | In progress: [spec](specs/sdlc-guardrails.md) approved 2026-12-29; the fast tier is merged ([guardrails #1](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/pull/1)) and enforces its five controls on [`sdlc-reference-app`](https://github.com/Secure-SDLC-Agents/sdlc-reference-app); next: release v0.1.0 |
+| **4 Guardrails** | `sdlc-guardrails` v0.1: reusable workflows with tiered scans, SARIF → findings | The workflows enforce the catalog's `ci:*` controls on a test repository | 4–6 | Done 2026-12-29: [v0.1.0](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/releases/tag/v0.1.0), the fast tier ([spec](specs/sdlc-guardrails.md)). `sdlc-reference-app` runs the release |
 | **5 Reference app** | `sdlc-reference-app`: one API and one database on the golden path | A fresh repository is linked with one command, CI runs the guardrails, a hook blocks a planted secret, and the first gates pass | 3–4 | In progress: linked with `/sdlc:init`; the owner approved the inception gate on 2026-12-29 ([report](https://github.com/Secure-SDLC-Agents/sdlc-reference-app/blob/main/docs/sdlc/reports/sdlc/2026-12-29-gate-inception.md)); next: the requirements phase, with `sdlc-architect` |
 | **6 M1 domain layer** | `architect`, `appsec`, `testing` and `cicd` as thin plugins | Each plugin's evidence reaches a gate of the reference app | 12–20 | |
 | **7 M1 checkpoint** | End-to-end run on the reference app; retrospective; contracts frozen at v1 | init → design → code → secure CI works end to end; a decision for each later agent | 1 | |
