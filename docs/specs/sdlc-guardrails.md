@@ -1,6 +1,6 @@
 # Spec: `sdlc-guardrails` (reusable workflows)
 
-- Status: Draft, waiting for the owner's approval
+- Status: **Approved** (2026-12-29, repository owner)
 - Phase: 4 ([master plan §10](../MASTER-PLAN.md#10-roadmap))
 - Owner: repository owner
 
@@ -35,7 +35,7 @@ Every linked app gets the same fast security and quality checks on each pull req
 ## 4. Inputs
 
 - `.sdlc/profile.yaml`: the assurance level and the visibility. An app without it is not linked, and the scan fails with that reason.
-- `.sdlc/exceptions.yaml`: accepted risks.
+- `.sdlc/exceptions.yaml`: accepted risks. An exception names a finding by its id, and the id stands for the flagged code ([standard §7](../standards/agent-design-standard.md#7-findings-and-severity)).
 - `node-quality.yml` inputs: folder, Node.js version and script names.
 
 ## 5. Outputs
@@ -65,17 +65,18 @@ APPSEC-040 also asks for automatic updates. v0.1 does not check that; the covera
 4. **A failed scanner fails the job.** A missing or unreadable report is an error, never a pass. Semgrep skips test, vendor and build folders by default, so it gets a copy of the tracked files that it scans in full. A source file above 1 MB, or one that makes Semgrep time out, becomes a high finding.
 5. **Scanners get as little as possible.** The app is mounted read-only, the containers have no extra privileges, and only Semgrep and OSV-Scanner have a network. The job that runs the app's own code has read access to the repository and no secrets.
 6. **A missing `lint` or `test` script is an error.** A skipped check would be green and prove nothing.
+7. **An exception covers one piece of code** (decision D23). For a secret, the scan reads the flagged lines from the commit that leaked them, so the same key stays one finding and another key on the same line is a new one. For a file that Semgrep did not scan, the whole file counts.
 
 ## 8. Approval points
 
-Creating the repository, its rules and its releases: the owner does each of these. The workflows change nothing outside their own run.
+Creating the repository, its rules and its releases: each needs the owner's yes. The workflows change nothing outside their own run.
 
 ## 9. Tests
 
 | Test | Where | Expected result |
 |---|---|---|
 | Unit tests with stand-ins for Docker, npm and the gate | Every pull request | Pass on Python 3.9 and 3.13 |
-| Self-test with the real scanners: a weak app that breaks every control and tries to hide it, and a clean app | Every pull request | Every control blocks; the clean app passes |
+| Self-test with the real scanners: a weak app that breaks every control and tries to hide it, and a clean app | Every pull request | Every control blocks; the clean app passes; an exception follows moved code and does not cover another secret |
 | The workflow on this repository | Every pull request | Nothing blocks |
 | The workflows called from another repository | `sdlc-reference-app`, before v0.1.0 | Done on 2026-12-28: its [first pull request](https://github.com/Secure-SDLC-Agents/sdlc-reference-app/pull/1) passes, and a [deliberately weak one](https://github.com/Secure-SDLC-Agents/sdlc-reference-app/pull/2) fails on all five controls |
 
@@ -89,7 +90,8 @@ Creating the repository, its rules and its releases: the owner does each of thes
 
 | Risk or question | Answer for now |
 |---|---|
-| A finding's id contains its line number. When code above it moves, the id changes and an exception no longer matches | Open. The design standard (§7) defines the id, so a change there needs a decision. It matters more now that exceptions decide CI results |
+| A finding's id contained its line number, so an exception stopped matching when code moved, and it matched another secret on the same line | Fixed before v0.1.0 ([guardrails #3](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/pull/3), decision D23) |
+| The id contains the tool's title. A scanner that rewords its rule changes the id, and the exception must be renewed | Accepted: the finding blocks again, so nothing is hidden |
 | Semgrep downloads its rules at every run, so a new rule can block an unrelated pull request | Accepted for v0.1. Pinning the rules means copying them, and their license needs a check first |
 | A new vulnerability in a dependency blocks every pull request | Intended (APPSEC-040): update, or accept it with an end date |
 | Semgrep can skip code that it cannot parse and still report success | The summary shows the number of warnings; they do not block |
