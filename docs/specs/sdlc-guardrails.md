@@ -62,7 +62,7 @@ APPSEC-040 also asks for automatic updates. v0.1 does not check that; the covera
 1. **`sdlc-gate` decides what blocks.** The workflow checks out `sdlc-core` at a pinned commit and runs its gate on the findings. The assurance levels and exceptions therefore work the same in CI and in `/sdlc:gate`, and the policy exists once.
 2. **All scanners share one job.** For a private repository GitHub [rounds each job up to a whole minute](https://docs.github.com/en/billing/reference/actions-runner-pricing), so five short jobs cost more than one. The scanners run side by side, so the job takes about as long as the slowest one. One green job then proves four controls; the summary shows each scanner.
 3. **Only an exception accepts a risk.** Ignore comments, ignore files and scanner settings in the app are not used, because a pull request could hide its own problem with them.
-4. **A failed scanner fails the job.** A missing or unreadable report is an error, never a pass.
+4. **A failed scanner fails the job.** A missing or unreadable report is an error, never a pass. Semgrep skips test, vendor and build folders by default, so it gets a copy of the tracked files that it scans in full. A source file above 1 MB, or one that makes Semgrep time out, becomes a high finding.
 5. **Scanners get as little as possible.** The app is mounted read-only, the containers have no extra privileges, and only Semgrep and OSV-Scanner have a network. The job that runs the app's own code has read access to the repository and no secrets.
 6. **A missing `lint` or `test` script is an error.** A skipped check would be green and prove nothing.
 
@@ -92,6 +92,7 @@ Creating the repository, its rules and its releases: the owner does each of thes
 | A finding's id contains its line number. When code above it moves, the id changes and an exception no longer matches | Open. The design standard (§7) defines the id, so a change there needs a decision. It matters more now that exceptions decide CI results |
 | Semgrep downloads its rules at every run, so a new rule can block an unrelated pull request | Accepted for v0.1. Pinning the rules means copying them, and their license needs a check first |
 | A new vulnerability in a dependency blocks every pull request | Intended (APPSEC-040): update, or accept it with an end date |
-| Semgrep can skip a file that it cannot parse and still report success | Open: show such files in the summary |
+| Semgrep can skip code that it cannot parse and still report success | The summary shows the number of warnings; they do not block |
+| Test and vendored code is scanned too, so an app that commits large bundles (for example a Yarn release) needs exceptions | Accepted: a skip list would show a pull request where to hide code |
 | Old secrets in the history block until each has an exception | Intended: revoke the secret, then accept the finding |
 | A pull request can add an exception or lower the assurance level | The change is visible in the review. A required review of `.sdlc/` needs a second person |
