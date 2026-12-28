@@ -51,6 +51,7 @@ We build only what is missing. Where a good public plugin exists, ours is a thin
 | `.claude-plugin/marketplace.json` | Marketplace catalog; every plugin pinned to a reviewed tag and commit |
 | `docs/MASTER-PLAN.md` | Goals, architecture, agent catalog, roadmap |
 | `docs/DECISIONS.md` | Decision log |
+| `docs/public-plugins.md` | Public plugin comparison: what the M1 plugins build on, and why |
 | `docs/adr/` | Architecture decision records |
 | `docs/standards/agent-design-standard.md` | Rules every agent follows |
 | `docs/specs/` | One spec per agent (start from `_TEMPLATE.md`) |

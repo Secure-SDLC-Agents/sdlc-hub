@@ -34,3 +34,10 @@ Decisions from the master plan (§15). On 2026-12-02 the owner accepted the reco
 | D18 | Third-party plugins are installed, never copied: license checked, hooks and scripts read, pinned to a reviewed commit SHA, no paid services | Accepted (2026-12-07) | [Plan §5.3](MASTER-PLAN.md#53-public-plugins-to-build-on) |
 | D19 | Helpers stay in `bin/`. claude.ai and Cowork do not install a plugin that has this folder; our target is Claude Code. Revisit if we want to publish there | Accepted (2026-12-22) | [ADR-0003 amendment](adr/0003-helper-scripts-and-shared-contracts.md#amendments) |
 | D20 | New plugins write slash commands as skills (`skills/<verb>/SKILL.md`), because Claude Code documents `commands/` as the older format. `sdlc-core` keeps `commands/`, which still works; moving it later does not change a command's name | Accepted (2026-12-22) | [Standard §4](standards/agent-design-standard.md#4-slash-commands-skillsverbskillmd) |
+
+## Decisions added during Phase 3
+
+| ID | Decision | Status | Source |
+|---|---|---|---|
+| D21 | **Public plugins for M1.** `architect` wraps Grim Prompter for the threat model, on trial, and builds requirements and ADRs. `appsec` keeps `security-guidance` with its model reviews off, and only reads `claude-security` reports that the user produces. `testing` and `cicd` are our own thin layers on the stack's test tools and the guardrails | Proposed (2026-12-25) | [Comparison §1 to §4](public-plugins.md#1-decisions) |
+| D22 | Third-party plugins are pinned with a `sha` entry in our own marketplace, because the official marketplace cannot be pinned. An entry is added when something starts to use it. Exception to D18: `claude-security` stays in Anthropic's marketplace, unpinned, because of its license | Proposed (2026-12-25) | [Comparison §8](public-plugins.md#8-how-we-pin-third-party-plugins) |

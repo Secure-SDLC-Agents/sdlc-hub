@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | **v0.4**. Phase 0 (2026-12-02) and Phase 1 (2026-12-08, `sdlc` 0.1.0) are complete. The roadmap (§10) follows Option B, decision D16. Decisions are tracked in [DECISIONS.md](DECISIONS.md); verified platform facts are in [ADR-0001](adr/0001-claude-code-plugins-and-marketplace.md). |
-| Date | 2026-12-02, revised 2026-12-22 |
+| Status | **v0.5**. Phase 0 (2026-12-02) and Phase 1 (2026-12-08, `sdlc` 0.1.0) are complete. The roadmap (§10) follows Option B, decision D16. Decisions are tracked in [DECISIONS.md](DECISIONS.md); verified platform facts are in [ADR-0001](adr/0001-claude-code-plugins-and-marketplace.md). |
+| Date | 2026-12-02, revised 2026-12-25 |
 | Working name | SDLC Agents (`sdlc-*` repositories, decision D1) |
 | Workspace | `My-App/App-agents/`. Each repository below is a sibling folder there. |
 | Authoritative contracts | The JSON Schemas in [`schemas/`](../schemas/) win over the illustrative examples in this plan. |
@@ -315,24 +315,22 @@ Each card lists the full scope we would want from that domain, whoever provides 
 
 ### 5.3 Public plugins to build on
 
-These are candidates, not choices. Phase 3 (§10) installs each one in a throwaway folder and decides keep, wrap or skip per domain. Facts below were read from each repository on 2026-12-22.
+Phase 3 compared the candidates on 2026-12-25. Reasons, licenses, hooks, reviewed commits and the plugins we skip are in the [public plugin comparison](public-plugins.md) (decision D21).
 
-| Plugin | Source and license | What it gives | Candidate for | To check in phase 3 |
-|---|---|---|---|---|
-| `security-guidance` | Anthropic, [official marketplace](https://github.com/anthropics/claude-plugins-official); Apache-2.0 | Pattern warnings on edits, a model review of the diff when a turn ends, a model review and a key check on `git commit` | Baseline in the reference app; `appsec` | The model reviews start by themselves and use plan usage (`ENABLE_CODE_SECURITY_REVIEW=0` turns them off); overlap with our `secret-scan-on-write` hook |
-| `claude-security` | Anthropic, official marketplace; its own license, all rights reserved | Multi-agent scan of a repository or a diff, triage of other scanners' results, suggested patches, threat model | Review engine for `appsec`; threat-model input for `architect` | Usage per scan; how its report maps to our findings schema |
-| Trail of Bits skills | [`trailofbits/skills`](https://github.com/trailofbits/skills); CC-BY-SA-4.0 | More than 40 plugins, among them `static-analysis` (CodeQL, Semgrep, SARIF), `differential-review`, `supply-chain-risk-auditor` and `agentic-actions-auditor` (AI agents inside GitHub Actions) | `appsec`, `cicd` | Which few plugins we need; share-alike license |
-| Secure Agent Playbook | [`OWASP/secure-agent-playbook`](https://github.com/OWASP/secure-agent-playbook); CC-BY-4.0 | 18 skills: code, API, web and IaC review, dependencies, secrets, hardening of requirements documents, prompt-injection testing, MCP and agent audits, threat modeling of multi-agent systems | `appsec`, `architect`, later `aisec` | Output format; quality against our eval fixtures |
-| Secure SDLC Agents | [`Kaademos/secure-sdlc-agents`](https://github.com/Kaademos/secure-sdlc-agents); MIT | 8 advisory agents, plus enforced Git hooks, a CI workflow and a release gate, with ASVS 5.0 references | The closest project to ours: compare the gate and evidence design | What we should adopt, with attribution; where the two overlap |
-| Semgrep plugin | [`semgrep/mcp-marketplace`](https://github.com/semgrep/mcp-marketplace), listed in the official marketplace; Semgrep's own terms | Semgrep scans while Claude writes code | `appsec` | It asks for a Semgrep login; what its background hooks send. The free Semgrep CE in guardrails may be enough |
-| StackHawk `hawkscan` | [`stackhawk/agent-skills`](https://github.com/stackhawk/agent-skills), listed in the official marketplace; MIT | DAST with a commercial service | Optional only; guardrails plan on the free OWASP ZAP | No paid use |
+| Domain | Public plugin | How we use it |
+|---|---|---|
+| `architect` | Grim Prompter ([`jmanico/grim-prompter`](https://github.com/jmanico/grim-prompter), MIT) | Wrap it for the threat model, on trial; our own STRIDE skill if the trial fails. Requirements and ADRs are ours |
+| `appsec`, reference app | `security-guidance` (Anthropic, Apache-2.0) | Keep it as it is, with its model reviews off (`ENABLE_CODE_SECURITY_REVIEW=0`) |
+| `appsec` | `claude-security` (Anthropic, all rights reserved) | The user installs and runs it; `appsec` only reads its report, to stay within its license |
+| `testing` | None. Optional: `pr-review-toolkit` (Anthropic, Apache-2.0) | Our own thin layer on the test tools of the stack |
+| `cicd` | None. Optional: `agentic-actions-auditor` (Trail of Bits, CC-BY-SA-4.0) for apps whose workflows run AI agents | Our own thin layer on `sdlc-guardrails`, zizmor and actionlint |
 
-The official marketplace lists more plugins per domain (for example Terraform from HashiCorp), so every comparison starts with a search there.
+For every later agent, start the comparison with a search of the [official marketplace](https://github.com/anthropics/claude-plugins-official).
 
 **Rules for third-party plugins** (decision D18):
 - Install them; never copy their text or code into our Apache-2.0 repositories.
 - Check the license first, and read every hook and script before enabling a plugin. Hooks run on every matching tool call.
-- Pin each one to a reviewed commit SHA. Phase 3 settles how: a `ref` in the app's `extraKnownMarketplaces`, or an entry with a `sha` in our own marketplace.
+- Pin each one to a reviewed commit SHA, with an entry in our own marketplace (decision D22, [how](public-plugins.md#8-how-we-pin-third-party-plugins)). `claude-security` is the exception: to stay within its license, users install it from Anthropic's marketplace, which cannot be pinned.
 - No plugin that needs a paid service.
 
 ---
@@ -635,9 +633,9 @@ This roadmap replaced the first one on 2026-12-22 (Option B, decision D16). The 
 |---|---|---|---|---|
 | **0 Foundation** | Decisions D1–D14; GitHub organization; `sdlc-hub`, ADRs, agent design standard, spec template and schemas; `sdlc-plugin-template`; linking spike | The linking mechanism is proven on the current Claude Code version | | Done 2026-12-02 |
 | **1 Core** | `sdlc-core` v0.1: init, next, status, gate, four hooks, five helpers, catalog v0.1 with 11 controls, evals | All seven eval cases pass; `sdlc--v0.1.0` is released and listed in the marketplace | | Done 2026-12-08 |
-| **2 Hub follow-up** | This plan on Option B; evals local only; ADR, spec and standard corrections | The hub documents match how we work and what v0.1 does | 1 | This revision |
-| **3 Public plugin comparison** | One comparison document: coverage, license, hooks, usage, and keep, wrap or skip per domain (§5.3) | Every M1 domain has a decision | 1–2 | Next |
-| **4 Guardrails** | `sdlc-guardrails` v0.1: reusable workflows with tiered scans, SARIF → findings | The workflows enforce the catalog's `ci:*` controls on a test repository | 4–6 | |
+| **2 Hub follow-up** | This plan on Option B; evals local only; ADR, spec and standard corrections | The hub documents match how we work and what v0.1 does | 1 | Done 2026-12-22 |
+| **3 Public plugin comparison** | One comparison document: coverage, license, hooks, usage, and keep, wrap or skip per domain (§5.3) | Every M1 domain has a decision | 1–2 | This revision: [comparison](public-plugins.md) |
+| **4 Guardrails** | `sdlc-guardrails` v0.1: reusable workflows with tiered scans, SARIF → findings | The workflows enforce the catalog's `ci:*` controls on a test repository | 4–6 | Next |
 | **5 Reference app** | `sdlc-reference-app`: one API and one database on the golden path | A fresh repository is linked with one command, CI runs the guardrails, a hook blocks a planted secret, and the first gates pass | 3–4 | |
 | **6 M1 domain layer** | `architect`, `appsec`, `testing` and `cicd` as thin plugins | Each plugin's evidence reaches a gate of the reference app | 12–20 | |
 | **7 M1 checkpoint** | End-to-end run on the reference app; retrospective; contracts frozen at v1 | init → design → code → secure CI works end to end; a decision for each later agent | 1 | |
@@ -660,18 +658,18 @@ Guardrails are tiered, so small apps are not slowed down. Every action is pinned
 | Deep | On a schedule and on `main` | Full SAST, CodeQL (public repositories only; private ones need a paid plan), image scan (Trivy), IaC scan (Checkov), SBOM | Not on the PR path |
 | Release | Before a release | Everything above, plus a DAST baseline (OWASP ZAP) and the SBOM as evidence | Before the release gate |
 
-A small converter turns SARIF results into `sdlc-findings/v1`, so `sdlc-gate` can count them.
+A small converter turns SARIF results into `sdlc-findings/v1`, so `sdlc-gate` can count them. Phase 3 found cases that it converts wrongly; fix [these gaps](public-plugins.md#6-what-our-converter-must-handle) first.
 
 ### Phase 6: the M1 plugins
 
-Each plugin calls the chosen public plugin or reads the guardrails result, maps it to our controls and writes `.sdlc/findings/<plugin>.json`. We write a full agent only where nothing public fits.
+Each plugin starts from the choice made in phase 3 ([comparison](public-plugins.md)): it calls the public plugin, or reads its report or the guardrails result, maps it to our controls and writes `.sdlc/findings/<plugin>.json`. We write a full agent only where nothing public fits.
 
-| Plugin | Likely built on (phase 3 decides) | Our part |
+| Plugin | Built on | Our part |
 |---|---|---|
-| `architect` | `claude-security` for the threat model, the OWASP playbook for security requirements; our ADR templates | Threat-model and design evidence for the design gate |
-| `appsec` | `security-guidance`, `claude-security`, Trail of Bits `static-analysis` | Findings mapping, triage into the gate |
+| `architect` | Grim Prompter for the threat model (trial first) | Requirements, ADRs, threat ratings with the owner, design evidence for the design gate |
+| `appsec` | The guardrails scans, `security-guidance`, and `claude-security` reports when the user runs it | Findings mapping, triage into the gate |
 | `testing` | The test tools of the stack | Test evidence for the `TEST` controls |
-| `cicd` | `sdlc-guardrails`, zizmor | Pipeline controls and evidence for the build and release gates |
+| `cicd` | `sdlc-guardrails`, zizmor, actionlint | Pipeline controls and evidence for the build and release gates |
 
 ### Phase 7: what the checkpoint measures
 
