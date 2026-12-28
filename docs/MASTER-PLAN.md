@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | **v0.5**. Phase 0 (2026-12-02) and Phase 1 (2026-12-08, `sdlc` 0.1.0) are complete. The roadmap (§10) follows Option B, decision D16. Decisions are tracked in [DECISIONS.md](DECISIONS.md); verified platform facts are in [ADR-0001](adr/0001-claude-code-plugins-and-marketplace.md). |
-| Date | 2026-12-02, revised 2026-12-25 |
+| Date | 2026-12-02, revised 2026-12-28 |
 | Working name | SDLC Agents (`sdlc-*` repositories, decision D1) |
 | Workspace | `My-App/App-agents/`. Each repository below is a sibling folder there. |
 | Authoritative contracts | The JSON Schemas in [`schemas/`](../schemas/) win over the illustrative examples in this plan. |
@@ -320,7 +320,7 @@ Phase 3 compared the candidates on 2026-12-25. Reasons, licenses, hooks, reviewe
 | Domain | Public plugin | How we use it |
 |---|---|---|
 | `architect` | Grim Prompter ([`jmanico/grim-prompter`](https://github.com/jmanico/grim-prompter), MIT) | Wrap it for the threat model, on trial; our own STRIDE skill if the trial fails. Requirements and ADRs are ours |
-| `appsec`, reference app | `security-guidance` (Anthropic, Apache-2.0) | Keep it as it is, with its model reviews off (`ENABLE_CODE_SECURITY_REVIEW=0`) |
+| `appsec`, reference app | `security-guidance` (Anthropic, Apache-2.0) | Keep it as it is, with its model reviews off (`ENABLE_CODE_SECURITY_REVIEW=0` in the app's `.claude/settings.json`) |
 | `appsec` | `claude-security` (Anthropic, all rights reserved) | The user installs and runs it; `appsec` only reads its report, to stay within its license |
 | `testing` | None. Optional: `pr-review-toolkit` (Anthropic, Apache-2.0) | Our own thin layer on the test tools of the stack |
 | `cicd` | None. Optional: `agentic-actions-auditor` (Trail of Bits, CC-BY-SA-4.0) for apps whose workflows run AI agents | Our own thin layer on `sdlc-guardrails`, zizmor and actionlint |
@@ -634,7 +634,7 @@ This roadmap replaced the first one on 2026-12-22 (Option B, decision D16). The 
 | **0 Foundation** | Decisions D1–D14; GitHub organization; `sdlc-hub`, ADRs, agent design standard, spec template and schemas; `sdlc-plugin-template`; linking spike | The linking mechanism is proven on the current Claude Code version | | Done 2026-12-02 |
 | **1 Core** | `sdlc-core` v0.1: init, next, status, gate, four hooks, five helpers, catalog v0.1 with 11 controls, evals | All seven eval cases pass; `sdlc--v0.1.0` is released and listed in the marketplace | | Done 2026-12-08 |
 | **2 Hub follow-up** | This plan on Option B; evals local only; ADR, spec and standard corrections | The hub documents match how we work and what v0.1 does | 1 | Done 2026-12-22 |
-| **3 Public plugin comparison** | One comparison document: coverage, license, hooks, usage, and keep, wrap or skip per domain (§5.3) | Every M1 domain has a decision | 1–2 | This revision: [comparison](public-plugins.md) |
+| **3 Public plugin comparison** | One comparison document: coverage, license, hooks, usage, and keep, wrap or skip per domain (§5.3) | Every M1 domain has a decision | 1–2 | Done 2026-12-28: [comparison](public-plugins.md) |
 | **4 Guardrails** | `sdlc-guardrails` v0.1: reusable workflows with tiered scans, SARIF → findings | The workflows enforce the catalog's `ci:*` controls on a test repository | 4–6 | Next |
 | **5 Reference app** | `sdlc-reference-app`: one API and one database on the golden path | A fresh repository is linked with one command, CI runs the guardrails, a hook blocks a planted secret, and the first gates pass | 3–4 | |
 | **6 M1 domain layer** | `architect`, `appsec`, `testing` and `cicd` as thin plugins | Each plugin's evidence reaches a gate of the reference app | 12–20 | |
@@ -686,7 +686,7 @@ Each plugin starts from the choice made in phase 3 ([comparison](public-plugins.
 | Prompt injection from repository files, issues, PR text, dependency READMEs or web pages | Agents treat all content as data; reviewers are read-only; dangerous-command hooks; no model runs in CI |
 | Secrets reaching the model context | protect-secret-files hook; scanners report where a secret is, never its value; reports are redacted |
 | Malicious or compromised plugin update | Marketplace entries pinned to release tags or commit SHAs; signed tags; branch rulesets and required reviews on agent repositories; CODEOWNERS; Scorecard |
-| A third-party plugin with unsafe hooks or scripts | Read its hooks and scripts before enabling it; pin it to a reviewed commit SHA; review the diff before moving the pin (§5.3) |
+| A third-party plugin with unsafe hooks or scripts | Read its hooks and scripts before enabling it; pin it to a reviewed commit SHA; review the diff before moving the pin (§5.3). Exception: `claude-security` cannot be pinned, so its auto-update is turned off and its changes are read before an update ([details](public-plugins.md#3-chosen-plugins)) |
 | Over-privileged automation | `tools:` allow-list per subagent; `permissions:` per CI job; OIDC roles scoped to repository + environment `sub` claims |
 | Destructive actions | Hooks ask or deny; plan-only by default; production changes only through the pipeline with environment approval |
 | Hallucinated findings or fixes | Evidence rule, tool-backed checks, evals, `confidence` field, human review at gates |
