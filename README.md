@@ -2,7 +2,7 @@
 
 Marketplace and home of **SDLC Agents**: Claude Code plugins that apply secure SDLC and AIDLC practices to any application. The plan covers architecture and threat modeling, application security, testing, QA, CI/CD and supply-chain security, Terraform and IaC security, cloud, network and OS hardening, release engineering, SRE, AI/LLM security, and privacy and compliance.
 
-> **Status:** Phase 0 (foundation) is complete, and the core plugin `sdlc` 0.1.0 is released and listed in this marketplace. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
+> **Status:** The core plugin `sdlc` 0.1.0 and the CI workflows `sdlc-guardrails` 0.1.0 are released. The domain plugins come next. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
 
 ## How it works
 
@@ -30,6 +30,8 @@ We build only what is missing. Where a good public plugin exists, ours is a thin
 | Repository | Plugin | Purpose | Status |
 |---|---|---|---|
 | `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | released: [`sdlc--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-core/releases/tag/sdlc--v0.1.0) ([spec](docs/specs/sdlc-core.md)) |
+| `sdlc-guardrails` | none: reusable workflows | Fast CI checks: secrets, static analysis, dependencies, workflow security, lint, types and tests | released: [`v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/releases/tag/v0.1.0) ([spec](docs/specs/sdlc-guardrails.md)) |
+| `sdlc-reference-app` | none: an application | The pilot application that uses all of the above | [in development](https://github.com/Secure-SDLC-Agents/sdlc-reference-app) |
 | `sdlc-architect` | `architect` | Requirements, architecture, ADRs, threat modeling | planned for M1 |
 | `sdlc-appsec` | `appsec` | Secure coding, SAST/SCA/secrets, DAST | planned for M1 |
 | `sdlc-testing` | `testing` | Test strategy and test cases | planned for M1 |
