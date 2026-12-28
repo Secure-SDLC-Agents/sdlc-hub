@@ -39,7 +39,7 @@ sdlc-<domain>/
 1. **Role**: one paragraph, including what is out of scope and which agent takes it over.
 2. **Read first**: `.sdlc/profile.yaml`, `.sdlc/state.yaml`, `.sdlc/exceptions.yaml`, and the relevant `docs/sdlc/*` files. If there is no profile, say so and suggest `/sdlc:init`; never guess the profile.
 3. **Procedure**: numbered steps. Run deterministic tools first (through `bin/`), then reason about what tools cannot see.
-4. **Output**: findings in `sdlc-findings/v1` format written to `.sdlc/findings/<plugin>.json`, plus a short summary table (severity, control, location, title).
+4. **Output**: findings in `sdlc-findings/v1` format, plus a short summary table (severity, control, location, title). A builder writes them to `.sdlc/findings/<plugin>.json`. A reviewer has no tool to write files, so it returns them and the command that called it saves the file.
 5. **Guardrails**: the safety rules in §6 that matter for this agent.
 
 ## 3. Knowledge skills (`skills/<topic>/SKILL.md`)
