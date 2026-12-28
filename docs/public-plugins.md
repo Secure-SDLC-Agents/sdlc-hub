@@ -110,15 +110,21 @@ Semgrep CE 1.187.0, Gitleaks 8.30.1 and Trivy 0.76.2 on the demo app. A result c
 
 ## 6. What our converter must handle
 
-`sarif_to_findings.py` in `sdlc-plugin-template` produced schema-valid findings for every file we tried, but some of them were wrong. Phase 4 builds on this converter, so these come first:
+`sarif_to_findings.py` in `sdlc-plugin-template` produced schema-valid findings for every file we tried, but some of them were wrong. **All rows were fixed on 2026-12-28**, each with a test ([PR 4](https://github.com/Secure-SDLC-Agents/sdlc-plugin-template/pull/4)). The converter can now change a rule's severity; the entry for the MD5 rule belongs in the control map of the repository that runs Semgrep.
 
-| Input | What happens now | Needed |
+| Input | What happened | Needed |
 |---|---|---|
 | `claude-security` SARIF | Critical becomes `high`, and confidence is always `medium`, because the real values are in `properties.claudeSecurityPlugin`. A `baseline` gate, which blocks only critical, would let a critical finding through. | Read severity and confidence from that property |
 | `claude-security` change scan that also reports older findings | A finding that was there before the change has `level: note`, so it becomes `low`. An old critical SQL injection would pass every gate. | Use the real severity, as above, and say in the evidence that it is older than the change. The gate treats it like any other finding (D15): fix it, or accept the risk with an owner and an end date |
 | Results with `kind: pass` or `notApplicable` | They become findings | Skip every result whose `kind` says it is not a failure |
 | Semgrep CE | All four results became `medium`, including the unsalted MD5 password hash that the demo app rates critical. A `standard` gate would pass. | Severity overrides per rule in the control map |
 | Semgrep CE titles | "Semgrep Finding: `<rule id>`" | Use the result's message when the rule has no real title |
+
+Work on phase 4 found three more, also fixed on 2026-12-28:
+
+- zizmor states its confidence in a property of each result, and we ignored it ([PR 5](https://github.com/Secure-SDLC-Agents/sdlc-plugin-template/pull/5)).
+- Semgrep states its confidence in a tag, and we read its `precision`, which is `very-high` for every rule ([PR 6](https://github.com/Secure-SDLC-Agents/sdlc-plugin-template/pull/6)).
+- Results with a suppression, such as a `nosemgrep` comment, were dropped, so a pull request could hide its own problem from the gate (PR 6).
 
 The two `claude-security` rows come from hand-made files. Repeat them with a real report before `appsec` relies on them.
 
@@ -162,6 +168,5 @@ So a third-party plugin gets an entry with a `sha` in our own marketplace (decis
 | Check | When |
 |---|---|
 | Install `security-guidance` from a pinned entry; confirm that no model review starts with the switch from §3, and what happens when the user already has the official copy | Phase 5, reference app |
-| Fix the converter gaps in §6, with a test for each row | Before the converter is used in Phase 4 |
 | Trial run of Grim Prompter on the reference app's design | Start of the `architect` spec |
 | Real `claude-security` change scan: usage, time and SARIF mapping | Start of the `appsec` spec; the owner runs it, inside the Claude plan |

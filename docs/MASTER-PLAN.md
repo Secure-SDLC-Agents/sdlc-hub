@@ -550,13 +550,15 @@ name: ci
 on: [pull_request, push]
 permissions: {}
 jobs:
-  guardrails:
-    uses: Secure-SDLC-Agents/sdlc-guardrails/.github/workflows/node-app.yml@<commit-sha>  # v1.4.0
+  scan:
+    uses: Secure-SDLC-Agents/sdlc-guardrails/.github/workflows/scan.yml@<commit-sha>  # v0.1.0
     permissions:
       contents: read
       security-events: write
-    with:
-      coverage-threshold: 80
+  node-quality:
+    uses: Secure-SDLC-Agents/sdlc-guardrails/.github/workflows/node-quality.yml@<commit-sha>  # v0.1.0
+    permissions:
+      contents: read
 ```
 The caller workflow runs the fast tier on every PR; the deep and release tiers run on a schedule and before a release (§10, phase 4). CI never calls a model: no API key and no `claude-code-action` (decision D17). AI reviews run in the developer's own Claude Code session, before the PR.
 
@@ -635,7 +637,7 @@ This roadmap replaced the first one on 2026-12-22 (Option B, decision D16). The 
 | **1 Core** | `sdlc-core` v0.1: init, next, status, gate, four hooks, five helpers, catalog v0.1 with 11 controls, evals | All seven eval cases pass; `sdlc--v0.1.0` is released and listed in the marketplace | | Done 2026-12-08 |
 | **2 Hub follow-up** | This plan on Option B; evals local only; ADR, spec and standard corrections | The hub documents match how we work and what v0.1 does | 1 | Done 2026-12-22 |
 | **3 Public plugin comparison** | One comparison document: coverage, license, hooks, usage, and keep, wrap or skip per domain (§5.3) | Every M1 domain has a decision | 1–2 | Done 2026-12-28: [comparison](public-plugins.md) |
-| **4 Guardrails** | `sdlc-guardrails` v0.1: reusable workflows with tiered scans, SARIF → findings | The workflows enforce the catalog's `ci:*` controls on a test repository | 4–6 | Next |
+| **4 Guardrails** | `sdlc-guardrails` v0.1: reusable workflows with tiered scans, SARIF → findings | The workflows enforce the catalog's `ci:*` controls on a test repository | 4–6 | In progress: [spec](specs/sdlc-guardrails.md) (draft); the fast tier is built and tested locally |
 | **5 Reference app** | `sdlc-reference-app`: one API and one database on the golden path | A fresh repository is linked with one command, CI runs the guardrails, a hook blocks a planted secret, and the first gates pass | 3–4 | |
 | **6 M1 domain layer** | `architect`, `appsec`, `testing` and `cicd` as thin plugins | Each plugin's evidence reaches a gate of the reference app | 12–20 | |
 | **7 M1 checkpoint** | End-to-end run on the reference app; retrospective; contracts frozen at v1 | init → design → code → secure CI works end to end; a decision for each later agent | 1 | |
@@ -658,7 +660,7 @@ Guardrails are tiered, so small apps are not slowed down. Every action is pinned
 | Deep | On a schedule and on `main` | Full SAST, CodeQL (public repositories only; private ones need a paid plan), image scan (Trivy), IaC scan (Checkov), SBOM | Not on the PR path |
 | Release | Before a release | Everything above, plus a DAST baseline (OWASP ZAP) and the SBOM as evidence | Before the release gate |
 
-A small converter turns SARIF results into `sdlc-findings/v1`, so `sdlc-gate` can count them. Phase 3 found cases that it converts wrongly; fix [these gaps](public-plugins.md#6-what-our-converter-must-handle) first.
+A small converter turns SARIF results into `sdlc-findings/v1`, so `sdlc-gate` can count them. The cases that it converted wrongly in phase 3 are [fixed](public-plugins.md#6-what-our-converter-must-handle).
 
 ### Phase 6: the M1 plugins
 
