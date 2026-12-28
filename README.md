@@ -32,7 +32,7 @@ We build only what is missing. Where a good public plugin exists, ours is a thin
 | `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | released: [`sdlc--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-core/releases/tag/sdlc--v0.1.0) ([spec](docs/specs/sdlc-core.md)) |
 | `sdlc-guardrails` | none: reusable workflows | Fast CI checks: secrets, static analysis, dependencies, workflow security, lint, types and tests | released: [`v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/releases/tag/v0.1.0) ([spec](docs/specs/sdlc-guardrails.md)) |
 | `sdlc-reference-app` | none: an application | The pilot application that uses all of the above | [in development](https://github.com/Secure-SDLC-Agents/sdlc-reference-app) |
-| `sdlc-architect` | `architect` | Requirements, architecture, ADRs, threat modeling | planned for M1 |
+| [`sdlc-architect`](https://github.com/Secure-SDLC-Agents/sdlc-architect) | `architect` | Requirements, architecture, ADRs, threat modeling | built, not released yet ([spec](docs/specs/sdlc-architect.md)) |
 | `sdlc-appsec` | `appsec` | Secure coding, SAST/SCA/secrets, DAST | planned for M1 |
 | `sdlc-testing` | `testing` | Test strategy and test cases | planned for M1 |
 | `sdlc-cicd` | `cicd` | Pipelines, CI/CD security, supply chain | planned for M1 |

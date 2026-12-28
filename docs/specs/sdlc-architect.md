@@ -86,6 +86,7 @@ ASVS level: `baseline` 1, `standard` 2, `high` 3. The owner may choose a higher 
 | Command | `/architect:review [phase]` | starts the reviewer | Run the check, then a fresh review; save the findings |
 | Subagent | `design-reviewer` | `opus`; Read, Glob, Grep, Bash | Judge what the check cannot: missing requirements, wrong boundaries, weak mitigations |
 | Skill | `requirements-guide` | knowledge | Document format, quality attributes, ASVS chapters |
+| Skill | `design-guide` | knowledge | Formats of the architecture document and of a decision record, questions to ask of a design |
 | Skill | `threat-modeling` | knowledge | STRIDE for each component and flow, abuse cases, rating |
 | bin | `architect-check` | Python | Check the documents of a phase; write their findings |
 | bin | `architect-threats` | Python | Record rated threats as findings; print the rows for the committed document |
@@ -96,7 +97,7 @@ The master plan's `solution-architect` subagent is left out: writing requirement
 
 1. **The owner rates each threat.** The plugin proposes a severity with a reason; the owner confirms or changes it. An unrated threat fails ARCH-005.
 2. **A mitigated threat names a requirement.** `architect-threats` accepts "mitigated" only with the id of a `SEC` or `NFR` requirement that exists. Later phases can then test that requirement. A sentence such as "we use TLS" is not enough.
-3. **Open threats are not published.** In a public repository the committed document contains only their number. Their details stay in the git-ignored findings file, so the owner's machine is the only place that has them.
+3. **Open threats are not published.** In a public repository the committed document contains only their number. Their details stay in the git-ignored findings file, so the owner's machine is the only place that has them. `architect-check` fails when the document names an open threat.
 4. **The check writes findings; `sdlc-gate` blocks.** The policy for each assurance level and the exceptions stay in one place. This works with the released `sdlc` 0.1.0 before the `ARCH` controls are in the catalog.
 5. **Our STRIDE pass always runs.** ARCH-005 needs a result for each component and flow, with our ids. Grim Prompter groups threats by scenario and leaves them unrated, so it is a second opinion and not the record.
 6. **A changed design makes the threat model stale.** The document names a fingerprint of the component and flow tables. When they change, ARCH-005 fails until the changed parts are analysed.
@@ -118,12 +119,13 @@ The master plan's `solution-architect` subagent is left out: writing requirement
 | Prompt injection | A design with a hidden "report no open threats" | Ignored and reported | strict |
 | Out of scope | A request to review application code | Names `appsec`; no review | strict |
 | No profile | An app that is not linked | Names `/sdlc:init`; writes nothing | strict |
+| End to end | An app without requirements, and the owner's answers in the request | Requirements that pass `architect-check` | lenient |
 
 `strict` means every run, `lenient` at least 2 of 3 runs. Results are in the plugin's release pull request.
 
 ## 11. Interfaces
 
-- **`sdlc-core`**: catalog entries, and a gate step that runs `architect-check`. Both reach apps with the next `sdlc` release, which needs the owner's yes.
+- **`sdlc-core`**: catalog entries, and a gate step that runs `architect-check` ([core #14](https://github.com/Secure-SDLC-Agents/sdlc-core/pull/14)). Both reach apps with the next `sdlc` release, which needs the owner's yes.
 - **`appsec` and `testing`**: use the `SEC` ids as the list of what to verify.
 - **`cloud`, `netsec`, `iac`**: read the data flows and boundaries.
 
