@@ -41,3 +41,9 @@ Decisions from the master plan (§15). On 2026-12-02 the owner accepted the reco
 |---|---|---|---|
 | D21 | **Public plugins for M1.** `architect` wraps Grim Prompter for the threat model, on trial, and builds requirements and ADRs. `appsec` keeps `security-guidance` with its model reviews off, set in the app's `.claude/settings.json` before the plugin is enabled, and only reads `claude-security` reports that the user produces. `testing` and `cicd` are our own thin layers on the stack's test tools and the guardrails | Accepted (2026-12-28) | [Comparison §1 to §4](public-plugins.md#1-decisions) |
 | D22 | Third-party plugins are pinned with a `sha` entry in our own marketplace, because the official marketplace cannot be pinned. An entry is added when something starts to use it. Exception to D18: `claude-security` stays in Anthropic's marketplace, unpinned and with auto-update off, because of its license | Accepted (2026-12-28) | [Comparison §8](public-plugins.md#8-how-we-pin-third-party-plugins) |
+
+## Decisions added during Phase 4
+
+| ID | Decision | Status | Source |
+|---|---|---|---|
+| D23 | **A finding's id stands for the flagged code, not for its line number.** With the line number in the id, an exception stopped matching when code above it moved, and it silently accepted another problem on the same line, for example a second leaked key. Every id changes once, before the first release that lets exceptions decide a CI result | In use since 2026-12-29. The owner agreed to a fix; its details are open to their review | [Standard §7](standards/agent-design-standard.md#7-findings-and-severity), [template #7](https://github.com/Secure-SDLC-Agents/sdlc-plugin-template/pull/7), [guardrails #3](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/pull/3) |

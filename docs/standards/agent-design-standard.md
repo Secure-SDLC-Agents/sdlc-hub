@@ -84,7 +84,12 @@ sdlc-<domain>/
 
 ## 7. Findings and severity
 
-- Format: `schemas/findings.schema.json`. Ids are stable fingerprints: `<DOMAIN>-F-<first 12 hex of sha256(tool|rule|path|line|title)>`.
+- Format: `schemas/findings.schema.json`.
+- An id is a stable fingerprint, `<DOMAIN>-F-<first 12 hex of sha256(tool|rule|path|title|n|code)>`. It stands for the flagged code, because an exception names it (decision D23):
+  - `code` is the flagged text: its lines joined, white space collapsed, the first 200 characters. Only the hash leaves the helper, never the text.
+  - `n` is 1, 2, … for equal text on several lines of one file.
+  - A SARIF result with `partialFingerprints.primaryLocationLineHash` uses that value as `code`, with `n` = 1.
+  - A finding about a whole file or a setting has an empty `code`. The line number is used only when the text cannot be read.
 - Severity: vulnerabilities use the CVSS v4.0 qualitative bands (critical ≥ 9.0, high ≥ 7.0, medium ≥ 4.0, low > 0). Adjust for context and explain why: an internet-exposed app with PII raises severity, an internal tool without sensitive data may lower it.
 - Gate policy by assurance level: `baseline` blocks critical; `standard` blocks critical and high; `high` also blocks medium findings with `confidence: high`. A medium finding with `medium` or `low` confidence is reported and does not block (decision D15).
 - A finding is only suppressed through `.sdlc/exceptions.yaml` (owner, approver, expiry). Never delete a finding to make a gate pass.
