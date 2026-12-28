@@ -39,7 +39,7 @@ Checked on 2026-12-25. Re-check a plugin before its pin moves, and before the sp
 - **Keep the raw report out of Git.** It describes open threats in detail, and its folder is not ignored by default. Add `threat-model/` to the app's `.gitignore` before the first run. Commit only a reviewed summary as gate evidence (`docs/sdlc/03-threat-model.md`), without attack details for threats that are still open.
 - It never invents a risk rating. Our design gate needs one, so `architect` asks the owner to rate each threat.
 - **Risks:** the repository is two months old and has one contributor. A quick run loads about 11,000 words of instructions before it reads the design.
-- **Trial:** it has no plugin manifest. Claude Code documents that a repository with a `skills/` folder can still be installed through a marketplace entry, but we have not installed it. The `architect` spec starts with one run on the reference app's design. If the install or the result is not good enough, `architect` gets its own short STRIDE skill.
+- **Trial (2026-12-29):** passed. It has no plugin manifest, but it installs from a marketplace entry with a `sha`, and it found all 7 weaknesses planted in a draft design. A short STRIDE prompt of our own found them too, in a quarter of the time and usage. So `architect` always runs its own pass and adds Grim Prompter where it is installed ([numbers](specs/sdlc-architect.md#2-scope-of-v01)).
 
 ### `security-guidance` (`appsec`, and the reference app)
 
@@ -168,5 +168,4 @@ So a third-party plugin gets an entry with a `sha` in our own marketplace (decis
 | Check | When |
 |---|---|
 | Install `security-guidance` from a pinned entry; confirm that no model review starts with the switch from §3, and what happens when the user already has the official copy | Phase 5, reference app |
-| Trial run of Grim Prompter on the reference app's design | Start of the `architect` spec |
 | Real `claude-security` change scan: usage, time and SARIF mapping | Start of the `appsec` spec; the owner runs it, inside the Claude plan |
