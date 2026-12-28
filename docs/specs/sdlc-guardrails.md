@@ -77,7 +77,7 @@ Creating the repository, its rules and its releases: the owner does each of thes
 | Unit tests with stand-ins for Docker, npm and the gate | Every pull request | Pass on Python 3.9 and 3.13 |
 | Self-test with the real scanners: a weak app that breaks every control and tries to hide it, and a clean app | Every pull request | Every control blocks; the clean app passes |
 | The workflow on this repository | Every pull request | Nothing blocks |
-| The workflows called from another repository | Before v0.1.0, on a test repository | The exit criterion of phase 4 |
+| The workflows called from another repository | `sdlc-reference-app`, before v0.1.0 | Done on 2026-12-28: its [first pull request](https://github.com/Secure-SDLC-Agents/sdlc-reference-app/pull/1) passes, and a [deliberately weak one](https://github.com/Secure-SDLC-Agents/sdlc-reference-app/pull/2) fails on all five controls |
 
 ## 10. Interfaces
 
@@ -94,5 +94,6 @@ Creating the repository, its rules and its releases: the owner does each of thes
 | A new vulnerability in a dependency blocks every pull request | Intended (APPSEC-040): update, or accept it with an end date |
 | Semgrep can skip code that it cannot parse and still report success | The summary shows the number of warnings; they do not block |
 | Test and vendored code is scanned too, so an app that commits large bundles (for example a Yarn release) needs exceptions | Accepted: a skip list would show a pull request where to hide code |
+| Gitleaks reads all branches by default, so a secret on one branch blocked every pull request | Fixed: only the history of the checked-out commit counts. A secret on a branch without a pull request is not reported |
 | Old secrets in the history block until each has an exception | Intended: revoke the secret, then accept the finding |
 | A pull request can add an exception or lower the assurance level | The change is visible in the review. A required review of `.sdlc/` needs a second person |
