@@ -69,7 +69,7 @@ The master plan's `pipeline-engineer` subagent is left out: writing a workflow i
 ## 8. Design decisions
 
 1. **Presence is a check of its own.** A linter judges the workflows that exist. It says nothing when the scan job was removed, runs only for some paths, or has an `if`. CICD-010 looks for exactly that.
-2. **A path filter fails CICD-010.** A required check that a filter skips stays pending or counts as passed, depending on the setting, and the change that skips it can be the dangerous one.
+2. **A path filter or an `if` on the guardrails fails CICD-010.** GitHub counts a job that its `if` skips as passed. With a path filter the check never reports: a pull request waits for it if it is required, and nobody notices if it is not.
 3. **Pins are full commits of a release.** `--online` also compares the commit with the release tags of `sdlc-guardrails`, because GitHub accepts a commit of a fork under the name of the original repository.
 4. **Permanent keys fail CICD-020**, also when they are kept as secrets. A job signs in through OIDC and gets a role for some minutes.
 5. **A job that signs in to a cloud needs an environment.** Approvals, allowed branches and the trust policy all depend on it. The workflow file does not show the approval rules, so the document names them and the audit compares them with the settings.
