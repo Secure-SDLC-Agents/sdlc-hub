@@ -2,7 +2,7 @@
 
 Marketplace and home of **SDLC Agents**: Claude Code plugins that apply secure SDLC and AIDLC practices to any application. The plan covers architecture and threat modeling, application security, testing, QA, CI/CD and supply-chain security, Terraform and IaC security, cloud, network and OS hardening, release engineering, SRE, AI/LLM security, and privacy and compliance.
 
-> **Status:** The core plugin `sdlc` 0.1.0 and the CI workflows `sdlc-guardrails` 0.1.0 are released. The domain plugins come next. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
+> **Status:** The core plugin `sdlc`, the CI workflows `sdlc-guardrails` and the domain plugins `architect` and `appsec` are released, all in version 0.1.0. `testing` and `cicd` come next. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
 
 ## How it works
 
@@ -32,9 +32,9 @@ We build only what is missing. Where a good public plugin exists, ours is a thin
 | `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | released: [`sdlc--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-core/releases/tag/sdlc--v0.1.0) ([spec](docs/specs/sdlc-core.md)) |
 | `sdlc-guardrails` | none: reusable workflows | Fast CI checks: secrets, static analysis, dependencies, workflow security, lint, types and tests | released: [`v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/releases/tag/v0.1.0) ([spec](docs/specs/sdlc-guardrails.md)) |
 | `sdlc-reference-app` | none: an application | The pilot application that uses all of the above | [in development](https://github.com/Secure-SDLC-Agents/sdlc-reference-app) |
-| [`sdlc-architect`](https://github.com/Secure-SDLC-Agents/sdlc-architect) | `architect` | Requirements, architecture, ADRs, threat modeling | built, not released yet ([spec](docs/specs/sdlc-architect.md)) |
-| [`sdlc-appsec`](https://github.com/Secure-SDLC-Agents/sdlc-appsec) | `appsec` | Code review for security, triage and fixes | built, not released yet ([spec](docs/specs/sdlc-appsec.md)) |
-| `sdlc-testing` | `testing` | Test strategy and test cases | planned for M1 ([spec](docs/specs/sdlc-testing.md)) |
+| [`sdlc-architect`](https://github.com/Secure-SDLC-Agents/sdlc-architect) | `architect` | Requirements, architecture, ADRs, threat modeling | released: [`architect--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-architect/releases/tag/architect--v0.1.0) ([spec](docs/specs/sdlc-architect.md)) |
+| [`sdlc-appsec`](https://github.com/Secure-SDLC-Agents/sdlc-appsec) | `appsec` | Code review for security, triage and fixes | released: [`appsec--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-appsec/releases/tag/appsec--v0.1.0) ([spec](docs/specs/sdlc-appsec.md)) |
+| [`sdlc-testing`](https://github.com/Secure-SDLC-Agents/sdlc-testing) | `testing` | Test strategy, missing tests, test evidence for the gate | built, not released yet ([spec](docs/specs/sdlc-testing.md)) |
 | `sdlc-cicd` | `cicd` | Pipelines, CI/CD security, supply chain | planned for M1 |
 | `sdlc-iac` | `iac` | Terraform engineering and IaC security | M1 decides |
 | `sdlc-cloud` | `cloud` | Cloud architecture and posture (AWS first) | M1 decides |
