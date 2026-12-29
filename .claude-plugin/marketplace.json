@@ -14,6 +14,26 @@
         "ref": "sdlc--v0.1.0",
         "sha": "18f8e9f243b65336e6fde4b95edb752c99be04c1"
       }
+    },
+    {
+      "name": "architect",
+      "description": "Writes testable requirements, an architecture with decision records and a threat model with the owner, and checks them with a script.",
+      "source": {
+        "source": "github",
+        "repo": "Secure-SDLC-Agents/sdlc-architect",
+        "ref": "architect--v0.1.0",
+        "sha": "4c7d160ca5b79310e8699475b428bdba981da0a7"
+      }
+    },
+    {
+      "name": "appsec",
+      "description": "Reviews application code for missing authorization, broken business rules and unsafe input, and helps to decide and fix each finding.",
+      "source": {
+        "source": "github",
+        "repo": "Secure-SDLC-Agents/sdlc-appsec",
+        "ref": "appsec--v0.1.0",
+        "sha": "f80c57aa8a97fdcef6996e8c1239bf62418edfb5"
+      }
     }
   ]
 }
