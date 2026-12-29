@@ -34,7 +34,7 @@ We build only what is missing. Where a good public plugin exists, ours is a thin
 | `sdlc-reference-app` | none: an application | The pilot application that uses all of the above | [in development](https://github.com/Secure-SDLC-Agents/sdlc-reference-app) |
 | [`sdlc-architect`](https://github.com/Secure-SDLC-Agents/sdlc-architect) | `architect` | Requirements, architecture, ADRs, threat modeling | built, not released yet ([spec](docs/specs/sdlc-architect.md)) |
 | [`sdlc-appsec`](https://github.com/Secure-SDLC-Agents/sdlc-appsec) | `appsec` | Code review for security, triage and fixes | built, not released yet ([spec](docs/specs/sdlc-appsec.md)) |
-| `sdlc-testing` | `testing` | Test strategy and test cases | planned for M1 |
+| `sdlc-testing` | `testing` | Test strategy and test cases | planned for M1 ([spec](docs/specs/sdlc-testing.md)) |
 | `sdlc-cicd` | `cicd` | Pipelines, CI/CD security, supply chain | planned for M1 |
 | `sdlc-iac` | `iac` | Terraform engineering and IaC security | M1 decides |
 | `sdlc-cloud` | `cloud` | Cloud architecture and posture (AWS first) | M1 decides |
