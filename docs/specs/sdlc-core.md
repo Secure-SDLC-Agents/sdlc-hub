@@ -1,6 +1,6 @@
 # Spec: `sdlc-core` (plugin `sdlc`)
 
-- Status: **Approved** (2026-12-02, repository owner, by merging the PR that added it). Released as `sdlc--v0.1.0` on 2026-12-08
+- Status: **Approved** (2026-12-02, repository owner, by merging the PR that added it). Released as `sdlc--v0.1.0` on 2026-12-08 and `sdlc--v0.2.0` on 2027-01-02
 - Wave / phase: Phase 1 (Core), first release `v0.1.0` (master plan §10)
 - Owner: repository owner
 - Builds on: ADR-0001 (plugins and marketplace), ADR-0002 (repository per agent), ADR-0003 (helper scripts and contracts), agent design standard

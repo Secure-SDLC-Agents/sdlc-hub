@@ -2,7 +2,7 @@
 
 Marketplace and home of **SDLC Agents**: Claude Code plugins that apply secure SDLC and AIDLC practices to any application. The plan covers architecture and threat modeling, application security, testing, QA, CI/CD and supply-chain security, Terraform and IaC security, cloud, network and OS hardening, release engineering, SRE, AI/LLM security, and privacy and compliance.
 
-> **Status:** The core plugin `sdlc`, the CI workflows `sdlc-guardrails` and the domain plugins `architect`, `appsec`, `testing` and `cicd` are released, all in version 0.1.0. Next, the reference app uses them in each phase. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
+> **Status:** Released are the core plugin `sdlc` in version 0.2.0, and the CI workflows `sdlc-guardrails` and the domain plugins `architect`, `appsec`, `testing` and `cicd` in version 0.1.0. Next, the reference app uses them in each phase. See the [roadmap](docs/MASTER-PLAN.md#10-roadmap).
 
 ## How it works
 
@@ -29,7 +29,7 @@ We build only what is missing. Where a good public plugin exists, ours is a thin
 
 | Repository | Plugin | Purpose | Status |
 |---|---|---|---|
-| `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | released: [`sdlc--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-core/releases/tag/sdlc--v0.1.0) ([spec](docs/specs/sdlc-core.md)) |
+| `sdlc-core` | `sdlc` | Orchestrator: init, gates, status, safety hooks, control catalog | released: [`sdlc--v0.2.0`](https://github.com/Secure-SDLC-Agents/sdlc-core/releases/tag/sdlc--v0.2.0) ([spec](docs/specs/sdlc-core.md)) |
 | `sdlc-guardrails` | none: reusable workflows | Fast CI checks: secrets, static analysis, dependencies, workflow security, lint, types and tests | released: [`v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-guardrails/releases/tag/v0.1.0) ([spec](docs/specs/sdlc-guardrails.md)) |
 | `sdlc-reference-app` | none: an application | The pilot application that uses all of the above | [in development](https://github.com/Secure-SDLC-Agents/sdlc-reference-app) |
 | [`sdlc-architect`](https://github.com/Secure-SDLC-Agents/sdlc-architect) | `architect` | Requirements, architecture, ADRs, threat modeling | released: [`architect--v0.1.0`](https://github.com/Secure-SDLC-Agents/sdlc-architect/releases/tag/architect--v0.1.0) ([spec](docs/specs/sdlc-architect.md)) |
