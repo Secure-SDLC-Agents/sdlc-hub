@@ -34,6 +34,26 @@
         "ref": "appsec--v0.1.0",
         "sha": "f80c57aa8a97fdcef6996e8c1239bf62418edfb5"
       }
+    },
+    {
+      "name": "testing",
+      "description": "Agrees on a test strategy with the owner, writes missing tests, and records test runs so that a script can check requirements and coverage.",
+      "source": {
+        "source": "github",
+        "repo": "Secure-SDLC-Agents/sdlc-testing",
+        "ref": "testing--v0.1.0",
+        "sha": "ace34638385a1bb704d125fc3d52befc2283c568"
+      }
+    },
+    {
+      "name": "cicd",
+      "description": "Sets up CI that runs the shared checks on every change, and reviews who can bring which code to which environment.",
+      "source": {
+        "source": "github",
+        "repo": "Secure-SDLC-Agents/sdlc-cicd",
+        "ref": "cicd--v0.1.0",
+        "sha": "b3eafde5c3e13e511ba875dfafb70e77975e26e7"
+      }
     }
   ]
 }
